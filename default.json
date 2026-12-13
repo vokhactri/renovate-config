@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Shared Renovate preset for vokhactri repositories.",
+  "extends": ["config:best-practices", ":semanticCommits"],
+  "assignees": ["vokhactri"],
+  "packageRules": [
+    {
+      "description": "Merge minor, patch, pin and digest updates once CI passes. Assign major updates and PRs with failing checks to vokhactri.",
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "automerge": true
+    }
+  ]
+}
