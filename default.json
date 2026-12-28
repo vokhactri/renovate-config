@@ -5,6 +5,12 @@
   "assignees": ["vokhactri"],
   "packageRules": [
     {
+      "description": "Pin npm dependencies to exact versions, pnpm catalogs included. config:best-practices only pins devDependencies in package.json. Limited to npm so that requires-python and other ranges elsewhere stay as they are.",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["dependencies", "devDependencies", "/^pnpm\\.catalog\\./"],
+      "rangeStrategy": "pin"
+    },
+    {
       "description": "Merge minor, patch, pin and digest updates once CI passes. Assign major updates and PRs with failing checks to vokhactri.",
       "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
       "automerge": true
